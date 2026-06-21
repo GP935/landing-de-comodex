@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== DOMINIO SEO ===== -->
+  <!-- Rellena aquí: <title>, meta description, canonical, Open Graph, Twitter Card.
+       Spec → sección "AGENTE SEO". El JSON-LD (Organization + WebSite/SearchAction)
+       va antes de </body> (ver placeholder al final). Front no toca este bloque. -->
+  <!-- ===== FIN bloque SEO ===== -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/brand/logo.jpg">
+</head>
+<body>
+
+  <!-- ===== 0 · PROMO BAR ===== -->
+  <div class="promo-bar" role="complementary" aria-label="Promoción">
+    <p>🚚 Envío gratis en pedidos +30€ · 🇪🇸 Enviamos desde España · 🛡️ Garantía 30 días</p>
+  </div>
+
+  <!-- ===== 1 · HEADER ===== -->
+  <header class="site-header site-header--overlay" id="site-header">
+    <div class="container header-inner">
+      <a href="/" class="header-logo" aria-label="Comodex inicio">
+        <img src="assets/brand/logo-blanco.png" alt="Comodex">
+      </a>
+
+      <nav class="header-nav" id="header-nav" aria-label="Principal">
+        <a href="/tienda">Cocina</a>
+        <a href="/tienda?cat=air-fryers">Air Fryers</a>
+        <a href="/tienda?cat=cafeteras">Cafeteras</a>
+        <a href="/tienda?cat=accesorios">Accesorios</a>
+        <a href="/bundles">Bundles</a>
+        <a href="/sobre-nosotros">Sobre nosotros</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="header-icon-btn" id="btn-search" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="/carrito" class="header-icon-btn cart-btn" aria-label="Carrito">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <button class="header-burger" id="btn-burger" aria-label="Menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Buscador desplegable -->
+    <div class="search-panel" id="search-panel" hidden>
+      <div class="container">
+        <input type="search" id="search-input" placeholder="Busca air fryers, accesorios..." aria-label="Buscar productos">
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú móvil overlay -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Móvil">
+      <a href="/tienda">Cocina</a>
+      <a href="/tienda?cat=air-fryers">Air Fryers</a>
+      <a href="/tienda?cat=cafeteras">Cafeteras</a>
+      <a href="/tienda?cat=accesorios">Accesorios</a>
+      <a href="/bundles">Bundles</a>
+      <a href="/sobre-nosotros">Sobre nosotros</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ===== 2 · HERO ===== -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero-media">
+        <img src="assets/hero/hero-section.webp" alt="Air fryer Comodex sobre una encimera de cocina moderna" fetchpriority="high">
+      </div>
+      <!-- Scrim superior para legibilidad del header blanco — dominio CSS (.hero-overlay / scrim) -->
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-overlay">
+        <div class="container">
+          <span class="hero-eyebrow">COMODEX · COCINA</span>
+          <h1 id="hero-titulo">Todo lo que tu cocina necesita</h1>
+          <p class="hero-sub">Electrodomésticos y accesorios prácticos, seleccionados para simplificar tu día a día.</p>
+          <div class="hero-cta">
+            <a href="/tienda" class="btn-editorial btn-editorial--solid">Ver catálogo</a>
+            <a href="#producto-estrella" class="btn-editorial btn-editorial--ghost">Lo más vendido</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3 · TABS + CARRUSEL DE PRODUCTOS ===== -->
+    <section class="product-rail" aria-labelledby="rail-titulo">
+      <div class="container rail-head">
+        <div class="rail-tabs" role="tablist" aria-label="Colecciones de producto">
+          <button class="rail-tab is-active" role="tab" aria-selected="true" data-tab="novedades">Novedades</button>
+          <button class="rail-tab" role="tab" aria-selected="false" data-tab="vendidos">Más vendidos</button>
+          <button class="rail-tab" role="tab" aria-selected="false" data-tab="ofertas">Ofertas</button>
+        </div>
+        <a href="/tienda" class="rail-explore">Ver todo →</a>
+        <!-- flechas eliminadas: el auto-scroll es la mecánica de navegación -->
+      </div>
+
+      <!-- Marquee full-bleed (fuera del .container para sangrar). JS clona las cards para loop seamless. -->
+      <div class="product-marquee" id="product-marquee">
+        <!-- 1ª card = colección editorial (imagen a sangre + overlay). -->
+        <div class="product-track" id="product-track">
+
+          <a href="/tienda?cat=air-fryers" class="rail-card rail-card--editorial">
+            <img class="rail-card-editorial__img" src="assets/products/airfryer-8l-hero.jpg" alt="Gama de air fryers Comodex" loading="lazy">
+            <div class="rail-card-editorial__content">
+              <span class="rail-card-editorial__eyebrow">Nuevo</span>
+              <h3 class="rail-card-editorial__title">Descubre la gama Air Fryer</h3>
+              <span class="rail-card-editorial__arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a href="/producto/air-fryer-5l" class="rail-card">
+            <div class="rail-card-img"><img src="assets/products/airfryer-5l.jpg" alt="Air Fryer Comodex 5 litros" loading="lazy"></div>
+            <h3 class="rail-card-name">Air Fryer Comodex 5L</h3>
+            <p class="rail-card-meta">3 colores disponibles</p>
+            <p class="rail-card-price">59,99€</p>
+          </a>
+
+          <a href="/producto/air-fryer-8l" class="rail-card">
+            <div class="rail-card-img"><img src="assets/products/airfryer-8l.jpg" alt="Air Fryer Comodex 8 litros doble cesta" loading="lazy"></div>
+            <h3 class="rail-card-name">Air Fryer Comodex 8L XXL</h3>
+            <p class="rail-card-meta">Doble cesta</p>
+            <p class="rail-card-price">89,99€</p>
+          </a>
+
+          <a href="/producto/cafetera-express" class="rail-card">
+            <div class="rail-card-img"><img src="assets/products/cafetera.jpg" alt="Cafetera express Comodex" loading="lazy"></div>
+            <h3 class="rail-card-name">Cafetera Express Comodex</h3>
+            <p class="rail-card-meta">Espresso + capuccino</p>
+            <p class="rail-card-price">79,99€</p>
+          </a>
+
+          <a href="/producto/tostadora-sandwich" class="rail-card">
+            <div class="rail-card-img"><img src="assets/products/tostadora.jpg" alt="Tostadora de sándwich 3 en 1 Comodex" loading="lazy"></div>
+            <h3 class="rail-card-name">Tostadora Sándwich 3 en 1</h3>
+            <p class="rail-card-meta">Placas intercambiables</p>
+            <p class="rail-card-price">39,99€</p>
+          </a>
+
+          <a href="/producto/forros-silicona" class="rail-card">
+            <div class="rail-card-img"><img src="assets/products/forros.jpg" alt="Forros de silicona pack 2 unidades" loading="lazy"></div>
+            <h3 class="rail-card-name">Forros de silicona · Pack 2</h3>
+            <p class="rail-card-meta">Negro / Rojo</p>
+            <p class="rail-card-price">14,99€</p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4 · COMPRA POR CATEGORÍA (2 cards grandes verticales) ===== -->
+    <section class="category-rail" aria-labelledby="cat-titulo">
+      <div class="container">
+        <div class="rail-head">
+          <h2 id="cat-titulo">Compra por categoría</h2>
+          <div class="rail-arrows">
+            <button class="rail-arrow" id="cat-prev" aria-label="Anterior">‹</button>
+            <button class="rail-arrow" id="cat-next" aria-label="Siguiente">›</button>
+          </div>
+        </div>
+
+        <div class="category-track" id="cat-track">
+          <a class="category-card" href="/tienda?cat=air-fryers">
+            <img src="assets/categories/air-fryers.jpg" alt="Air Fryers" loading="lazy">
+            <span class="category-name">Air Fryers</span>
+          </a>
+          <a class="category-card" href="/tienda?cat=cafeteras">
+            <img src="assets/categories/cafeteras.jpg" alt="Cafeteras" loading="lazy">
+            <span class="category-name">Cafeteras</span>
+          </a>
+          <a class="category-card" href="/tienda?cat=tostadoras">
+            <img src="assets/categories/tostadoras.jpg" alt="Tostadoras" loading="lazy">
+            <span class="category-name">Tostadoras</span>
+          </a>
+          <a class="category-card" href="/tienda?cat=forros">
+            <img src="assets/categories/forros.jpg" alt="Forros de silicona" loading="lazy">
+            <span class="category-name">Forros de silicona</span>
+          </a>
+          <a class="category-card" href="/tienda?cat=accesorios">
+            <img src="assets/categories/accesorios.jpg" alt="Accesorios" loading="lazy">
+            <span class="category-name">Accesorios</span>
+          </a>
+          <a class="category-card" href="/bundles">
+            <img src="assets/bundles/completa.jpg" alt="Bundles" loading="lazy">
+            <span class="category-name">Bundles</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5 · PRODUCTO ESTRELLA — AIR FRYER SPOTLIGHT ===== -->
+    <section class="spotlight" id="producto-estrella" aria-labelledby="spotlight-titulo">
+      <!-- Fondo air fryer difuminado (CSS: filter:blur(20px) + overlay rgba(255,255,255,.85)). La card flota encima. -->
+      <div class="spotlight-bg" aria-hidden="true">
+        <img src="assets/products/spotlight-bg.jpg" alt="" loading="lazy">
+      </div>
+      <div class="container spotlight-grid">
+        <div class="spotlight-media">
+          <img src="assets/products/airfryer-8l-hero.jpg" alt="Air Fryer Comodex 8L XXL con doble cesta" loading="lazy">
+        </div>
+        <div class="spotlight-text">
+          <span class="eyebrow">Lo más vendido</span>
+          <h2 class="section-title" id="spotlight-titulo">Air Fryer Comodex 8L XXL · Doble cesta</h2>
+          <p class="spotlight-desc">Cocina dos platos a la vez. 8 litros, pantalla táctil y 10 programas preconfigurados para que cenes en minutos sin complicarte.</p>
+          <div class="spotlight-rating">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span class="rating-meta">4.7 · 1.243 reseñas · +3.000 vendidas</span>
+          </div>
+          <div class="spotlight-price">
+            <span class="price-now">89,99€</span>
+            <span class="price-was">119,99€</span>
+            <span class="price-tag">-25%</span>
+          </div>
+          <a href="/producto/air-fryer-8l" class="btn-comercio spotlight-cta">Descúbrela</a>
+          <ul class="spotlight-pills">
+            <li>🚚 Envío 24–48h</li>
+            <li>🛡️ Garantía 30 días</li>
+            <li>🎁 Forros de regalo</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6 · COMPLEMENTOS ===== -->
+    <section class="complements" aria-labelledby="comp-titulo">
+      <div class="container">
+        <span class="eyebrow">Complementos</span>
+        <h2 class="section-title" id="comp-titulo">Saca el máximo partido a tu cocina</h2>
+        <div class="product-grid">
+
+          <a href="/producto/forros-silicona" class="grid-card">
+            <div class="grid-card-img"><img src="assets/products/forros.jpg" alt="Forros de silicona pack 2" loading="lazy"></div>
+            <h3 class="grid-card-name">Forros de silicona · Pack 2</h3>
+            <p class="grid-card-price">14,99€</p>
+            <span class="btn-comercio grid-card-cta">Lo quiero</span>
+          </a>
+
+          <a href="/producto/set-pinzas-espatula" class="grid-card">
+            <div class="grid-card-img"><img src="assets/products/pinzas.jpg" alt="Set de pinzas y espátula de silicona" loading="lazy"></div>
+            <h3 class="grid-card-name">Set pinzas + espátula silicona</h3>
+            <p class="grid-card-price">12,99€</p>
+            <span class="btn-comercio grid-card-cta">Lo quiero</span>
+          </a>
+
+          <a href="/producto/moldes-silicona" class="grid-card">
+            <div class="grid-card-img"><img src="assets/products/moldes.jpg" alt="Moldes de silicona para horno 6 unidades" loading="lazy"></div>
+            <h3 class="grid-card-name">Moldes silicona horno · 6 uds</h3>
+            <p class="grid-card-price">9,99€</p>
+            <span class="btn-comercio grid-card-cta">Lo quiero</span>
+          </a>
+
+          <a href="/producto/cepillo-limpieza" class="grid-card">
+            <div class="grid-card-img"><img src="assets/products/cepillo.jpg" alt="Cepillo de limpieza multiusos" loading="lazy"></div>
+            <h3 class="grid-card-name">Cepillo de limpieza multiusos</h3>
+            <p class="grid-card-price">7,99€</p>
+            <span class="btn-comercio grid-card-cta">Lo quiero</span>
+          </a>
+
+          <a href="/producto/papel-pergamino" class="grid-card">
+            <div class="grid-card-img"><img src="assets/products/pergamino.jpg" alt="Papel pergamino perforado 100 unidades" loading="lazy"></div>
+            <h3 class="grid-card-name">Papel pergamino perforado · 100 uds</h3>
+            <p class="grid-card-price">8,99€</p>
+            <span class="btn-comercio grid-card-cta">Lo quiero</span>
+          </a>
+
+          <a href="/producto/utensilios-silicona" class="grid-card">
+            <div class="grid-card-img"><img src="assets/products/utensilios-silicona.jpg" alt="Utensilios de silicona" loading="lazy"></div>
+            <h3 class="grid-card-name">Utensilios de silicona</h3>
+            <p class="grid-card-price">6,99€</p>
+            <span class="btn-comercio grid-card-cta">Lo quiero</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7 · BUNDLES ===== -->
+    <section class="bundles" aria-labelledby="bundles-titulo">
+      <div class="container">
+        <span class="eyebrow">Ahorra más</span>
+        <h2 class="section-title" id="bundles-titulo">Equipa tu cocina con un solo clic</h2>
+        <p class="section-intro">Packs pensados para que tengas lo esencial sin pagar de más. Cuanto más completo, más ahorras.</p>
+
+        <div class="bundle-grid">
+
+          <article class="bundle-card">
+            <div class="bundle-img"><img src="assets/bundles/esencial.jpg" alt="Bundle esencial air fryer" loading="lazy"></div>
+            <span class="bundle-save">Ahorras 8€</span>
+            <h3 class="bundle-name">Bundle Esencial Air Fryer</h3>
+            <p class="bundle-includes">Air Fryer 5L + Forros silicona + Set de pinzas</p>
+            <div class="bundle-price"><span class="price-now">79,99€</span><span class="price-was">87,97€</span></div>
+            <a href="/producto/bundle-esencial" class="btn-comercio">Añadir bundle</a>
+          </article>
+
+          <article class="bundle-card bundle-card--popular">
+            <span class="bundle-flag">Más popular</span>
+            <div class="bundle-img"><img src="assets/bundles/completa.jpg" alt="Bundle cocina completa" loading="lazy"></div>
+            <span class="bundle-save">Ahorras 20€</span>
+            <h3 class="bundle-name">Bundle Cocina Completa</h3>
+            <p class="bundle-includes">Air Fryer 8L + Cafetera Express + Tostadora 3 en 1</p>
+            <div class="bundle-price"><span class="price-now">189,99€</span><span class="price-was">209,97€</span></div>
+            <a href="/producto/bundle-completa" class="btn-comercio">Añadir bundle</a>
+          </article>
+
+          <article class="bundle-card">
+            <div class="bundle-img"><img src="assets/bundles/limpieza.jpg" alt="Bundle limpieza total" loading="lazy"></div>
+            <span class="bundle-save">Ahorras 10€</span>
+            <h3 class="bundle-name">Bundle Limpieza Total</h3>
+            <p class="bundle-includes">Forros + Cepillo + Spray + Moldes silicona</p>
+            <div class="bundle-price"><span class="price-now">29,99€</span><span class="price-was">39,96€</span></div>
+            <a href="/producto/bundle-limpieza" class="btn-comercio">Añadir bundle</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8 · BRAND STATEMENT ===== -->
+    <section class="statement" aria-labelledby="statement-titulo">
+      <div class="container statement-inner">
+        <h2 class="statement-headline" id="statement-titulo">Tu día a día,<br>más fácil</h2>
+        <div class="statement-body">
+          <p>En Comodex no vendemos de todo. Seleccionamos productos prácticos y fiables para tu cocina, los probamos, y los traemos directos a tu puerta. Tecnología accesible, sin catálogos infinitos ni decisiones complicadas.</p>
+          <p>Si buscas equipar tu cocina con criterio y sin pagar de más, estás en el sitio correcto.</p>
+        </div>
+        <div class="statement-logos">
+          <img src="assets/trustelements/card_payments.webp" alt="Métodos de pago aceptados: Visa, Mastercard, PayPal, Apple Pay" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9 · BANNER SOCIAL PROOF ===== -->
+    <!-- ⚠️ Cifra de prueba social = PLACEHOLDER. Ver "NOTAS Y ADVERTENCIAS §1" del spec
+         antes de publicar con tráfico real (sustituir por dato real o señal de confianza). -->
+    <section class="proof-banner" aria-label="Valoración de clientes">
+      <div class="proof-media">
+        <img src="assets/hero/cocina-lifestyle.jpg" alt="Persona usando una air fryer Comodex en su cocina" loading="lazy">
+      </div>
+      <div class="proof-overlay">
+        <div class="container">
+          <span class="proof-stars" aria-hidden="true">★★★★★</span>
+          <p class="proof-stat">Miles de pedidos enviados con un 4.7 de media</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 10 · DOS CARDS INTERACTIVAS ===== -->
+    <section class="dual-cards" aria-label="Ayuda para elegir">
+      <div class="container dual-grid">
+        <a href="/guia-air-fryer" class="dual-card">
+          <img src="assets/dual/elige.jpg" alt="Distintos modelos de air fryer" loading="lazy">
+          <div class="dual-card-text">
+            <h3>¿No sabes cuál elegir?</h3>
+            <p>Encuentra tu air fryer ideal según tu cocina y tu presupuesto.</p>
+            <span class="btn-editorial btn-editorial--ghost">Ver guía</span>
+          </div>
+        </a>
+        <a href="/bundles" class="dual-card">
+          <img src="assets/dual/bundles.jpg" alt="Pack de productos de cocina Comodex" loading="lazy">
+          <div class="dual-card-text">
+            <h3>Equipa tu cocina y ahorra</h3>
+            <p>Descubre nuestros bundles con descuento y monta tu cocina completa.</p>
+            <span class="btn-editorial btn-editorial--ghost">Ver bundles</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== 11 · POR QUÉ COMODEX ===== -->
+    <section class="why" aria-labelledby="why-titulo">
+      <div class="container">
+        <span class="eyebrow">CONFIANZA</span>
+        <h2 id="why-titulo">Por qué comprar en Comodex</h2>
+
+        <div class="why-stats">
+          <div class="why-stat">
+            <span class="why-num" data-target="3000" data-prefix="+">0</span>
+            <span class="why-label">pedidos enviados</span>
+            <span class="why-sub">Probamos cada producto antes de venderlo</span>
+          </div>
+          <div class="why-stat">
+            <span class="why-num" data-target="4.7" data-decimals="1" data-suffix="★">0</span>
+            <span class="why-label">847 reseñas verificadas</span>
+            <span class="why-sub">Valoración media real de clientes</span>
+          </div>
+          <div class="why-stat">
+            <span class="why-num" data-target="24" data-suffix="h">0</span>
+            <span class="why-label">respuesta máxima</span>
+            <span class="why-sub">Personas en España, no bots</span>
+          </div>
+          <div class="why-stat">
+            <span class="why-num" data-target="30" data-suffix=" días">0</span>
+            <span class="why-label">garantía total</span>
+            <span class="why-sub">Devolución sin preguntas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 12 · @COMODEX (GRID INSTAGRAM) ===== -->
+    <section class="insta" aria-labelledby="insta-titulo">
+      <div class="container">
+        <h2 class="insta-handle" id="insta-titulo">@comodex</h2>
+        <p class="insta-text">Síguenos para ideas, recetas y novedades. Etiqueta tus platos para salir en nuestro perfil.</p>
+        <div class="insta-links">
+          <a href="https://instagram.com/comodex" class="insta-link">📷 Síguenos en Instagram</a>
+          <a href="https://tiktok.com/@comodex" class="insta-link">🎵 Síguenos en TikTok</a>
+        </div>
+        <div class="insta-grid">
+          <a href="https://instagram.com/comodex" class="insta-cell" aria-label="Ver Comodex en Instagram"><img src="assets/insta/post-2.jpg" alt="" loading="lazy"></a>
+          <a href="https://instagram.com/comodex" class="insta-cell" aria-label="Ver Comodex en Instagram"><img src="assets/insta/post-6.jpg" alt="" loading="lazy"></a>
+          <a href="https://instagram.com/comodex" class="insta-cell" aria-label="Ver Comodex en Instagram"><img src="assets/insta/post-7.jpg" alt="" loading="lazy"></a>
+          <a href="https://instagram.com/comodex" class="insta-cell" aria-label="Ver Comodex en Instagram"><img src="assets/insta/post-8.jpg" alt="" loading="lazy"></a>
+          <a href="https://instagram.com/comodex" class="insta-cell" aria-label="Ver Comodex en Instagram"><img src="assets/insta/post-9.jpg" alt="" loading="lazy"></a>
+          <a href="https://instagram.com/comodex" class="insta-cell" aria-label="Ver Comodex en Instagram"><img src="assets/insta/post-11.jpg" alt="" loading="lazy"></a>
+          <a href="https://instagram.com/comodex" class="insta-cell" aria-label="Ver Comodex en Instagram"><img src="assets/insta/post-13.jpg" alt="" loading="lazy"></a>
+          <a href="https://instagram.com/comodex" class="insta-cell" aria-label="Ver Comodex en Instagram"><img src="assets/insta/post-15.jpg" alt="" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== 13 · NEWSLETTER ===== -->
+  <section class="newsletter" aria-labelledby="news-titulo">
+    <div class="container">
+      <h2 id="news-titulo">Sé el primero en saber</h2>
+      <p>Ofertas exclusivas, nuevos productos y consejos para sacar más partido a tu cocina.</p>
+      <form class="newsletter__form" action="#" method="post">
+        <input type="email" class="newsletter__input" name="email" placeholder="Tu correo electrónico" aria-label="Correo electrónico" autocomplete="email" required>
+        <button class="newsletter__btn" type="submit">Suscribirme</button>
+      </form>
+      <small>Sin spam. Solo lo que importa. Baja cuando quieras.</small>
+    </div>
+  </section>
+
+  <!-- ===== 14 · FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="site-footer__main">
+      <div class="container site-footer__grid">
+
+        <!-- Columna 1 — Marca -->
+        <div class="footer-col footer-col--brand">
+          <div class="footer-col__brand-logo">
+            <img src="assets/brand/logo-negro.png" alt="Comodex" width="28" height="28">
+            <span class="footer-col__brand-name">Comodex</span>
+          </div>
+          <p class="footer-col__desc">
+            Productos prácticos seleccionados para simplificar tu día a día.
+          </p>
+          <ul class="footer-social" aria-label="Síguenos en redes sociales">
+            <li>
+              <a href="https://instagram.com/comodex" aria-label="Instagram">
+                <img class="footer-social__icon" src="assets/trustelements/instagram.svg" alt="Instagram" width="20" height="20" loading="lazy">
+              </a>
+            </li>
+            <li>
+              <a href="https://tiktok.com/@comodex" aria-label="TikTok">
+                <img class="footer-social__icon" src="assets/trustelements/tiktok.svg" alt="TikTok" width="20" height="20" loading="lazy">
+              </a>
+            </li>
+            <li>
+              <a href="https://facebook.com/comodex" aria-label="Facebook">
+                <img class="footer-social__icon" src="assets/trustelements/facebook.svg" alt="Facebook" width="20" height="20" loading="lazy">
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="WhatsApp">
+                <img class="footer-social__icon" src="assets/trustelements/whatsapp.svg" alt="WhatsApp" width="20" height="20" loading="lazy">
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 2 — Tienda (subcategorías de cocina · vertical actual) -->
+        <nav class="footer-col" aria-label="Tienda">
+          <h2 class="footer-col__title">Tienda</h2>
+          <ul class="footer-col__links">
+            <li><a href="/tienda?cat=air-fryers">Air Fryers</a></li>
+            <li><a href="/tienda?cat=cafeteras">Cafeteras</a></li>
+            <li><a href="/tienda?cat=tostadoras">Tostadoras</a></li>
+            <li><a href="/tienda?cat=forros">Forros de silicona</a></li>
+            <li><a href="/tienda?cat=accesorios">Accesorios</a></li>
+            <li><a href="/bundles">Bundles</a></li>
+          </ul>
+        </nav>
+
+        <!-- Columna 3 — Ayuda -->
+        <nav class="footer-col" aria-label="Ayuda">
+          <h2 class="footer-col__title">Ayuda</h2>
+          <ul class="footer-col__links">
+            <li><a href="#">Preguntas frecuentes</a></li>
+            <li><a href="#">Cómo comprar</a></li>
+            <li><a href="#">Seguimiento de pedido</a></li>
+            <li><a href="#">Devoluciones</a></li>
+            <li><a href="legal/aviso-legal.html">Aviso legal</a></li>
+            <li><a href="legal/privacidad.html">Privacidad</a></li>
+            <li><a href="legal/cookies.html">Cookies</a></li>
+          </ul>
+        </nav>
+
+        <!-- Columna 4 — Contacto -->
+        <div class="footer-col footer-col--contact">
+          <h2 class="footer-col__title">Contacto</h2>
+          <a class="footer-col__contact-email" href="mailto:soporte@comodex.es">soporte@comodex.es</a>
+          <p class="footer-col__contact-hours">Lunes–Viernes 9:00–18:00 CET</p>
+          <img src="assets/trustelements/card_payments.webp" alt="Métodos de pago aceptados: Visa, Mastercard, PayPal, Apple Pay" class="payment-img" loading="lazy">
+        </div>
+
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="container">
+        <span class="site-footer__copy">© <span id="footer-year">2026</span> Comodex. Todos los derechos reservados.</span>
+        <span class="site-footer__made">Hecho con ❤️ en España</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== DOMINIO SEO: JSON-LD ===== -->
+  <!-- Inserta aquí los <script type="application/ld+json"> de Organization y
+       WebSite/SearchAction (ver bloque AGENTE SEO del spec). Front no toca este bloque. -->
+  <!-- ===== FIN JSON-LD SEO ===== -->
+
+  <script type="module" defer src="main.js"></script>
+</body>
+</html>
